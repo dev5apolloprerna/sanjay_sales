@@ -9,20 +9,16 @@ class Catalogue extends Model
 {
     use HasImageUrl;
 
-    protected $fillable = ['title', 'file', 'image', 'sort_order', 'status'];
+    // "image" column is no longer used (catalogues have no cover image)
+    protected $fillable = ['title', 'file', 'sort_order', 'status'];
 
     protected $casts = ['status' => 'boolean', 'sort_order' => 'integer'];
 
-    protected $appends = ['file_url', 'image_url'];
+    protected $appends = ['file_url'];
 
     public function getFileUrlAttribute(): ?string
     {
         return $this->fileUrl($this->file);
-    }
-
-    public function getImageUrlAttribute(): ?string
-    {
-        return $this->fileUrl($this->image);
     }
 
     /** Lowercase extension, e.g. "pdf". */

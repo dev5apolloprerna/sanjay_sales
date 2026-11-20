@@ -20,7 +20,6 @@ class CatalogueResource extends JsonResource
             'file_type' => $this->file_type,
             'file_size' => $bytes,                                  // bytes, null if file missing
             'file_size_label' => $bytes ? $this->human($bytes) : null, // "2.4 MB"
-            'image_url' => $this->image_url,
         ];
     }
 
